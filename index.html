@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ほめてちぎるアプリ</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-labelledby="app-title">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">ほ</div>
+          <div>
+            <p class="kicker">ほどよく、ひとこと</p>
+            <h1 id="app-title">ほめてちぎるアプリ</h1>
+          </div>
+        </div>
+
+        <form class="settings" aria-label="褒め言葉の設定">
+          <fieldset>
+            <legend>性別</legend>
+            <div class="segmented" role="group" aria-label="性別">
+              <label><input type="radio" name="gender" value="男性" checked />男性</label>
+              <label><input type="radio" name="gender" value="女性" />女性</label>
+              <label><input type="radio" name="gender" value="その他" />その他</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>年代</legend>
+            <select id="age" name="age" aria-label="年代"></select>
+          </fieldset>
+
+          <fieldset>
+            <legend>ジャンル</legend>
+            <select id="category" name="category" aria-label="ジャンル">
+              <option value="housework">家事</option>
+              <option value="work">仕事</option>
+              <option value="study">勉強</option>
+              <option value="commute">通勤・外出</option>
+              <option value="health">健康</option>
+              <option value="relationships">人間関係</option>
+              <option value="play">遊び</option>
+              <option value="creative">創作</option>
+              <option value="family">家族</option>
+              <option value="rest">休息</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>言語</legend>
+            <select id="dialect" name="dialect" aria-label="言語">
+              <option value="standard">日本語・標準語</option>
+              <option value="edo">日本語・江戸っこ</option>
+              <option value="kansai">日本語・関西弁</option>
+              <option value="nagoya">日本語・名古屋弁</option>
+              <option value="okinawa">日本語・沖縄弁</option>
+              <option value="tohoku">日本語・東北弁</option>
+              <option value="hakata">日本語・博多弁</option>
+              <option value="hiroshima">日本語・広島弁</option>
+              <option value="kyoto">日本語・京都弁</option>
+              <option value="hokkaido">日本語・北海道弁</option>
+              <option value="kagoshima">日本語・鹿児島弁</option>
+              <option value="tosa">日本語・土佐弁</option>
+              <option value="kumamoto">日本語・熊本弁</option>
+            </select>
+          </fieldset>
+        </form>
+
+        <button id="praiseButton" class="praise-button" type="button">
+          ちょっと褒めてもらう
+        </button>
+
+        <div class="status-row">
+          <span id="remainingCount">残り 0 件</span>
+          <button id="resetButton" class="ghost-button" type="button">履歴をリセット</button>
+        </div>
+      </section>
+
+      <section class="praise-stage" aria-live="polite">
+        <div class="paper-stack" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <article class="praise-card">
+          <p id="timeLabel" class="time-label">まだ押していません</p>
+          <p id="praiseText" class="praise-text">今日のあなたに、ちょうどいいひとことを用意しています。</p>
+          <p id="contextText" class="context-text">設定を選んで、ボタンを押してください。</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
