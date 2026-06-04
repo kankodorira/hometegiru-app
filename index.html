@@ -66,10 +66,37 @@
               <option value="kumamoto">日本語・熊本弁</option>
             </select>
           </fieldset>
+
+          <fieldset>
+            <legend>声の種類</legend>
+            <select id="voiceCharacter" name="voiceCharacter" aria-label="声の種類">
+              <option value="auto">おまかせ</option>
+              <option value="female">女性</option>
+              <option value="male">男性</option>
+              <option value="child">子ども風</option>
+              <option value="dog">犬</option>
+              <option value="cat">猫</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>声の雰囲気</legend>
+            <select id="voiceStyle" name="voiceStyle" aria-label="声の雰囲気">
+              <option value="natural">おまかせ</option>
+              <option value="bright">明るめ</option>
+              <option value="calm">落ち着き</option>
+              <option value="slow">ゆっくり</option>
+              <option value="clear">はっきり</option>
+            </select>
+          </fieldset>
         </form>
 
         <button id="praiseButton" class="praise-button" type="button">
           ちょっと褒めてもらう
+        </button>
+
+        <button id="speakButton" class="speak-button" type="button" disabled>
+          声に出して言って
         </button>
 
         <div class="status-row">

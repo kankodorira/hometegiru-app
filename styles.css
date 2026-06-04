@@ -176,6 +176,11 @@ select {
   border-radius: 8px;
 }
 
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .praise-button {
   width: 100%;
   min-height: 56px;
@@ -204,6 +209,39 @@ select {
   filter: grayscale(0.25);
   opacity: 0.64;
   transform: none;
+}
+
+.speak-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(40, 49, 58, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(48, 61, 68, 0.1);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    opacity 160ms ease;
+}
+
+.speak-button:hover {
+  background: white;
+  transform: translateY(-1px);
+}
+
+.speak-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.speak-button.speaking {
+  color: var(--accent-dark);
+  background: #fff3ed;
 }
 
 .status-row {

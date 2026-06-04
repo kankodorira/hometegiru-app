@@ -1,19 +1,19 @@
 const sceneCounts = {
-  choice: 9,
-  hotCommute: 8,
-  commute: 7,
-  morning: 8,
-  work: 10,
-  calm: 9,
-  smallStep: 9,
-  care: 7,
-  rest: 6,
-  spring: 5,
-  summer: 6,
-  autumn: 5,
-  winter: 5,
-  evening: 6,
-  night: 6
+  choice: 15,
+  hotCommute: 12,
+  commute: 12,
+  morning: 14,
+  work: 18,
+  calm: 16,
+  smallStep: 18,
+  care: 12,
+  rest: 12,
+  spring: 9,
+  summer: 10,
+  autumn: 9,
+  winter: 9,
+  evening: 12,
+  night: 12
 };
 
 const sceneTags = {
@@ -102,6 +102,235 @@ const categoryLines = {
   kumamoto: (label) => `ジャンルは${label}ばい。`
 };
 
+const categorySubjects = {
+  housework: "家のこと",
+  work: "仕事",
+  study: "学ぶこと",
+  commute: "通勤や外出",
+  health: "自分の体",
+  relationships: "人との関わり",
+  play: "遊ぶ時間",
+  creative: "何かを作ること",
+  family: "家族のこと",
+  rest: "休むこと"
+};
+
+const categoryPraiseBuilders = {
+  standard: (subject) => `${subject}にちゃんと向き合っているところ`,
+  edo: (subject) => `${subject}から逃げずに向き合ってるとこ`,
+  kansai: (subject) => `${subject}にちゃんと向き合ってるとこ`,
+  nagoya: (subject) => `${subject}にちゃんと向き合っとるとこ`,
+  okinawa: (subject) => `${subject}を大事にしてるところ`,
+  tohoku: (subject) => `${subject}にちゃんと向き合ってるとこ`,
+  hakata: (subject) => `${subject}にちゃんと向き合っとるとこ`,
+  hiroshima: (subject) => `${subject}にちゃんと向き合っとるとこ`,
+  kyoto: (subject) => `${subject}にきちんと向き合ってはるところ`,
+  hokkaido: (subject) => `${subject}にちゃんと向き合ってるとこ`,
+  kagoshima: (subject) => `${subject}にちゃんと向き合っちょっとこ`,
+  tosa: (subject) => `${subject}にちゃんと向き合いゆうとこ`,
+  kumamoto: (subject) => `${subject}にちゃんと向き合っとるとこ`
+};
+
+const timeOpeners = {
+  standard: {
+    midnight: ["こんな時間に", "深夜まで起きていて", "日付が変わるような時間にも", "みんなが寝静まる頃に"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに", "まだ一日が始まったばかりの時間に"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも", "ひと息つきにくい時間なのに"],
+    night: ["夜遅くまで", "今日も一日を過ごしたあとで", "そろそろ休みたい時間に", "一日の終わりが見えてきた頃に"]
+  },
+  edo: {
+    midnight: ["こんな時間だってのに", "夜もすっかり更けたってのに", "日付が変わるような時間にも"],
+    morning: ["朝っぱらから", "今日も朝から", "午前のうちに"],
+    daytime: ["昼間の慌ただしい時間にも", "あれこれ立て込む中でも", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日やったあとで", "そろそろ休みてえ時間に"]
+  },
+  kansai: {
+    midnight: ["こんな時間やのに", "深夜まで起きてて", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  nagoya: {
+    midnight: ["こんな時間だのに", "深夜まで起きとって", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  okinawa: {
+    midnight: ["こんな時間なのに", "夜も深い時間まで", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の暑さや忙しさの中でも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  tohoku: {
+    midnight: ["こんな時間だのに", "夜も深い時間まで", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みてえ時間に"]
+  },
+  hakata: {
+    midnight: ["こんな時間やとに", "深夜まで起きとって", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたか時間に"]
+  },
+  hiroshima: {
+    midnight: ["こんな時間じゃのに", "深夜まで起きとって", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  kyoto: {
+    midnight: ["こんな時間やのに", "夜も深い時間まで", "日付が変わるような時間にも"],
+    morning: ["朝早うから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅うまで", "今日も一日過ごさはったあとで", "そろそろ休みたい時間に"]
+  },
+  hokkaido: {
+    midnight: ["こんな時間なのに", "深夜まで起きてて", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  kagoshima: {
+    midnight: ["こんな時間じゃっどん", "深夜まで起きちょって", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  tosa: {
+    midnight: ["こんな時間やのに", "深夜まで起きちゅうて", "日付が変わるような時間にも"],
+    morning: ["朝早うから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅うまで", "今日も一日過ごしたあとで", "そろそろ休みたい時間に"]
+  },
+  kumamoto: {
+    midnight: ["こんな時間ばってん", "深夜まで起きとって", "日付が変わるような時間にも"],
+    morning: ["朝早くから", "今日も朝から", "午前のうちに"],
+    daytime: ["日中の忙しい時間にも", "昼間のあれこれがある中で", "今日の真ん中あたりでも"],
+    night: ["夜遅くまで", "今日も一日過ごしたあとで", "そろそろ休みたか時間に"]
+  }
+};
+
+const extraTimeOpeners = {
+  standard: {
+    midnight: ["夜ふかしのお供がほしい頃に", "時計を見て少し驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気がまだ新しいうちに", "眠気が少し残る時間から", "今日の予定が動き出す前から", "朝のひと仕事として"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら", "日が高いうちに"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に", "夕食や片づけのあとの時間に"]
+  },
+  edo: {
+    midnight: ["時計を見りゃ驚く時間にも", "静かな夜のど真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気が残る時間から", "今日が動き出す前から"],
+    daytime: ["昼を越えてひと頑張りする頃に", "用事が重なる時間にも", "午後の調子を作りながら"],
+    night: ["今日の疲れが出る頃に", "ひと息つきてえ夜の時間に", "今日を振り返る頃に"]
+  },
+  kansai: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  nagoya: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  okinawa: {
+    midnight: ["時計を見て少し驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気が少し残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "暑さと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  tohoku: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気が少し残る時間から", "今日が動き出す前から"],
+    daytime: ["昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後の調子を作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきてえ夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  hakata: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたか夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  hiroshima: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  kyoto: {
+    midnight: ["時計を見て少し驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気が少し残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日のお疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  hokkaido: {
+    midnight: ["時計を見て少し驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気が少し残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  kagoshima: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  tosa: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたい夜の時間に", "今日を振り返りたくなる頃に"]
+  },
+  kumamoto: {
+    midnight: ["時計見てちょっと驚く時間にも", "静かな夜の真ん中で", "眠気と相談しながら"],
+    morning: ["朝の空気が新しいうちから", "眠気がちょっと残る時間から", "今日が動き出す前から"],
+    daytime: ["お昼を越えてひと頑張りする頃に", "何かと用事が重なる時間にも", "午後のペースを作りながら"],
+    night: ["今日の疲れが出てくる頃に", "ひと息つきたか夜の時間に", "今日を振り返りたくなる頃に"]
+  }
+};
+
+Object.entries(extraTimeOpeners).forEach(([dialect, periods]) => {
+  Object.entries(periods).forEach(([period, phrases]) => {
+    timeOpeners[dialect][period].push(...phrases);
+  });
+});
+
+const timePeriodLabels = {
+  standard: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  edo: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  kansai: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  nagoya: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  okinawa: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  tohoku: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  hakata: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  hiroshima: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  kyoto: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  hokkaido: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  kagoshima: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  tosa: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" },
+  kumamoto: { midnight: "深夜", morning: "午前", daytime: "日中", night: "夜" }
+};
+
+const timeLineBuilders = {
+  standard: (label) => `時間帯は${label}です。`,
+  edo: (label) => `今は${label}だよ。`,
+  kansai: (label) => `今は${label}やで。`,
+  nagoya: (label) => `今は${label}だがね。`,
+  okinawa: (label) => `今は${label}さー。`,
+  tohoku: (label) => `今は${label}だべ。`,
+  hakata: (label) => `今は${label}たい。`,
+  hiroshima: (label) => `今は${label}じゃね。`,
+  kyoto: (label) => `今は${label}どす。`,
+  hokkaido: (label) => `今は${label}だべさ。`,
+  kagoshima: (label) => `今は${label}じゃっど。`,
+  tosa: (label) => `今は${label}やき。`,
+  kumamoto: (label) => `今は${label}ばい。`
+};
+
 const dialects = {
   standard: {
     label: "標準語",
@@ -186,7 +415,7 @@ const dialects = {
       "いいですね。",
       "ちゃんと頑張っていますね。",
       "なかなか素敵です。",
-      "けっこう頼もしいです。",
+      "それも立派です。",
       "その感じ、好きです。",
       "十分すごいです。",
       "ちゃんと伝わっています。",
@@ -220,7 +449,7 @@ const dialects = {
       evening: ["夕方までよく持たせてるとこ", "今日を雑に終わらせねえとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにいるだけでもちゃんとしてるとこ", "遅い時間に無理のねえ判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["いい塩梅だね。", "なかなかやるじゃねえか。", "見上げたもんだよ。", "けっこう頼もしいね。", "その感じ、粋だね。", "十分すげえよ。", "ちゃんと伝わってるよ。", "今日のいいとこだね。"],
+    ends: ["いい塩梅だね。", "なかなかやるじゃねえか。", "見上げたもんだよ。", "それも立派だよ。", "その感じ、粋だね。", "十分すげえよ。", "ちゃんと伝わってるよ。", "今日のいいとこだね。"],
     initialText: "今日のあんたに、ちょうどいいひとことを用意してるよ。",
     initialContext: "設定を選んで、ボタンを押しておくれ。",
     emptyText: "今日は褒め言葉をぜんぶ使い切っちまったよ。",
@@ -248,7 +477,7 @@ const dialects = {
       evening: ["夕方までよう持たせてるとこ", "今日を雑に終わらせへんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしてるとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["ええ感じやね。", "ようやってるわ。", "なかなか素敵やん。", "けっこう頼もしいで。", "その感じ、好きやわ。", "十分すごいで。", "ちゃんと伝わってるで。", "今日のええとこやね。"],
+    ends: ["ええ感じやね。", "ようやってるわ。", "なかなか素敵やん。", "それもえらいで。", "その感じ、好きやわ。", "十分すごいで。", "ちゃんと伝わってるで。", "今日のええとこやね。"],
     initialText: "今日のあなたに、ちょうどええひとこと用意してるで。",
     initialContext: "設定を選んで、ボタン押してな。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ってもうたわ。",
@@ -276,7 +505,7 @@ const dialects = {
       evening: ["夕方までよう持たせとるとこ", "今日を雑に終わらせとらんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしとるとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["ええ感じだがね。", "ようやっとるがね。", "なかなか素敵だわ。", "けっこう頼もしいがね。", "その感じ、ええね。", "十分すごいがね。", "ちゃんと伝わっとるよ。", "今日のええとこだがね。"],
+    ends: ["ええ感じだがね。", "ようやっとるがね。", "なかなか素敵だわ。", "それもえらいがね。", "その感じ、ええね。", "十分すごいがね。", "ちゃんと伝わっとるよ。", "今日のええとこだがね。"],
     initialText: "今日のあなたに、ちょうどええひとこと用意しとるよ。",
     initialContext: "設定を選んで、ボタン押してちょう。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ってまったわ。",
@@ -304,7 +533,7 @@ const dialects = {
       evening: ["夕方までよく持たせてるところ", "今日を雑に終わらせないところ", "疲れてきても少し整えられるところ"],
       night: ["夜までここにいるだけでもちゃんとしてるところ", "遅い時間に無理のない判断ができるところ", "一日の終わりに少し整えられるところ"]
     },
-    ends: ["いい感じさー。", "ちゃんと頑張ってるさー。", "なかなか素敵さー。", "けっこう頼もしいさー。", "その感じ、いいさー。", "十分すごいさー。", "ちゃんと伝わってるさー。", "今日のいいところさー。"],
+    ends: ["いい感じさー。", "ちゃんと頑張ってるさー。", "なかなか素敵さー。", "それもえらいさー。", "その感じ、いいさー。", "十分すごいさー。", "ちゃんと伝わってるさー。", "今日のいいところさー。"],
     initialText: "今日のあなたに、ちょうどいいひとこと用意してるさー。",
     initialContext: "設定を選んで、ボタン押してねー。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったさー。",
@@ -332,7 +561,7 @@ const dialects = {
       evening: ["夕方までよく持たせてるとこ", "今日を雑に終わらせねえとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここさいるだけでもちゃんとしてるとこ", "遅い時間に無理のねえ判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["いい具合だべ。", "ちゃんと頑張ってるべ。", "なかなか素敵だべ。", "けっこう頼もしいべ。", "その感じ、いいべ。", "十分すごいべ。", "ちゃんと伝わってるべ。", "今日のいいとこだべ。"],
+    ends: ["いい具合だべ。", "ちゃんと頑張ってるべ。", "なかなか素敵だべ。", "それもえらいべ。", "その感じ、いいべ。", "十分すごいべ。", "ちゃんと伝わってるべ。", "今日のいいとこだべ。"],
     initialText: "今日のあなたさ、ちょうどいいひとこと用意してるべ。",
     initialContext: "設定を選んで、ボタン押してけろ。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったべ。",
@@ -360,7 +589,7 @@ const dialects = {
       evening: ["夕方までよう持たせとるとこ", "今日を雑に終わらせとらんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしとるとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["よか感じたい。", "ちゃんと頑張っとるたい。", "なかなか素敵たい。", "けっこう頼もしかね。", "その感じ、好いとうよ。", "十分すごかよ。", "ちゃんと伝わっとるばい。", "今日のよかとこたい。"],
+    ends: ["よか感じたい。", "ちゃんと頑張っとるたい。", "なかなか素敵たい。", "それもえらかね。", "その感じ、好いとうよ。", "十分すごかよ。", "ちゃんと伝わっとるばい。", "今日のよかとこたい。"],
     initialText: "今日のあなたに、ちょうどよかひとこと用意しとるばい。",
     initialContext: "設定を選んで、ボタン押してね。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったばい。",
@@ -388,7 +617,7 @@ const dialects = {
       evening: ["夕方までよう持たせとるとこ", "今日を雑に終わらせとらんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしとるとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["ええ感じじゃね。", "ちゃんと頑張っとるね。", "なかなか素敵じゃね。", "けっこう頼もしいじゃん。", "その感じ、ええね。", "十分すごいじゃん。", "ちゃんと伝わっとるよ。", "今日のええとこじゃね。"],
+    ends: ["ええ感じじゃね。", "ちゃんと頑張っとるね。", "なかなか素敵じゃね。", "それもえらいね。", "その感じ、ええね。", "十分すごいじゃん。", "ちゃんと伝わっとるよ。", "今日のええとこじゃね。"],
     initialText: "今日のあなたに、ちょうどええひとこと用意しとるよ。",
     initialContext: "設定を選んで、ボタン押してね。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったよ。",
@@ -416,7 +645,7 @@ const dialects = {
       evening: ["夕方までよう持たせてはるところ", "今日を雑に終わらせてはらへんところ", "疲れてきても少し整えられるところ"],
       night: ["夜までここにいてはるだけでもちゃんとしてはるところ", "遅い時間に無理のない判断ができるところ", "一日の終わりに少し整えられるところ"]
     },
-    ends: ["よろしおすな。", "よう頑張ってはります。", "なかなか素敵どす。", "けっこう頼もしおす。", "その感じ、ええですね。", "十分すごいことどす。", "ちゃんと伝わってますえ。", "今日のええところどす。"],
+    ends: ["よろしおすな。", "よう頑張ってはります。", "なかなか素敵どす。", "それも立派どす。", "その感じ、ええですね。", "十分すごいことどす。", "ちゃんと伝わってますえ。", "今日のええところどす。"],
     initialText: "今日のあなたに、ちょうどええひとこと用意してますえ。",
     initialContext: "設定を選んで、ボタン押してくださいな。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切りましたえ。",
@@ -444,7 +673,7 @@ const dialects = {
       evening: ["夕方までよく持たせてるとこ", "今日を雑に終わらせないとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにいるだけでもちゃんとしてるとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["いい感じだべさ。", "ちゃんと頑張ってるべさ。", "なかなか素敵だわ。", "けっこう頼もしいっしょ。", "その感じ、いいっしょ。", "十分すごいべさ。", "ちゃんと伝わってるっしょ。", "今日のいいとこだべさ。"],
+    ends: ["いい感じだべさ。", "ちゃんと頑張ってるべさ。", "なかなか素敵だわ。", "それもえらいっしょ。", "その感じ、いいっしょ。", "十分すごいべさ。", "ちゃんと伝わってるっしょ。", "今日のいいとこだべさ。"],
     initialText: "今日のあなたに、ちょうどいいひとこと用意してるべさ。",
     initialContext: "設定を選んで、ボタン押してね。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったべさ。",
@@ -472,7 +701,7 @@ const dialects = {
       evening: ["夕方までよう持たせちょっとこ", "今日を雑に終わらせちょらんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしちょっとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["よか感じじゃっど。", "ちゃんと頑張っちょっど。", "なかなか素敵じゃっど。", "けっこう頼もしど。", "その感じ、よかど。", "十分すごかど。", "ちゃんと伝わっちょっど。", "今日のよかとこじゃっど。"],
+    ends: ["よか感じじゃっど。", "ちゃんと頑張っちょっど。", "なかなか素敵じゃっど。", "それもえらかど。", "その感じ、よかど。", "十分すごかど。", "ちゃんと伝わっちょっど。", "今日のよかとこじゃっど。"],
     initialText: "今日のあなたに、ちょうどよかひとこと用意しちょっど。",
     initialContext: "設定を選んで、ボタン押してくいやんせ。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったど。",
@@ -500,7 +729,7 @@ const dialects = {
       evening: ["夕方までよう持たせちゅうとこ", "今日を雑に終わらせちゃあせんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしちゅうとこ", "遅い時間に無理のない判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["えい感じやき。", "ちゃんと頑張りゆうき。", "なかなか素敵やき。", "けっこう頼もしいちや。", "その感じ、えいねえ。", "十分すごいちや。", "ちゃんと伝わっちゅうき。", "今日のえいとこやき。"],
+    ends: ["えい感じやき。", "ちゃんと頑張りゆうき。", "なかなか素敵やき。", "それもえらいちや。", "その感じ、えいねえ。", "十分すごいちや。", "ちゃんと伝わっちゅうき。", "今日のえいとこやき。"],
     initialText: "今日のあなたに、ちょうどえいひとこと用意しちゅうき。",
     initialContext: "設定を選んで、ボタン押してや。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったき。",
@@ -528,7 +757,7 @@ const dialects = {
       evening: ["夕方までよう持たせとるとこ", "今日ば雑に終わらせとらんとこ", "疲れてきても少し整えられるとこ"],
       night: ["夜までここにおるだけでもちゃんとしとるとこ", "遅か時間に無理のなか判断ができるとこ", "一日の終わりに少し整えられるとこ"]
     },
-    ends: ["よか感じばい。", "ちゃんと頑張っとるばい。", "なかなか素敵ばい。", "けっこう頼もしゅうあるね。", "その感じ、よかね。", "十分すごかばい。", "ちゃんと伝わっとるばい。", "今日のよかとこばい。"],
+    ends: ["よか感じばい。", "ちゃんと頑張っとるばい。", "なかなか素敵ばい。", "それもえらかばい。", "その感じ、よかね。", "十分すごかばい。", "ちゃんと伝わっとるばい。", "今日のよかとこばい。"],
     initialText: "今日のあなたに、ちょうどよかひとこと用意しとるばい。",
     initialContext: "設定ば選んで、ボタン押してね。",
     emptyText: "今日は褒め言葉、ぜんぶ使い切ったばい。",
@@ -539,10 +768,42 @@ const dialects = {
   }
 };
 
+const extraDialectEnds = {
+  standard: [
+    "そこ、ちゃんと気づいています。",
+    "少し誇っていいと思います。",
+    "その調子で十分です。",
+    "今日の小さな勝ちですね。",
+    "さりげなく、いいところです。",
+    "無理のない良さがあります。",
+    "ちゃんと自分を褒めていいところです。",
+    "なかなか味のある頑張りです。"
+  ],
+  edo: ["そこ、ちゃんと見てるよ。", "ちょいと誇っていいぜ。", "その調子で十分だよ。", "今日の小せえ勝ちだね。", "さりげなく、いいとこだ。", "無理のねえ良さがあるね。", "自分を褒めていいとこだよ。", "なかなか味のある頑張りだ。"],
+  kansai: ["そこ、ちゃんと気づいてるで。", "ちょっと誇ってええと思うわ。", "その調子で十分やで。", "今日の小さい勝ちやね。", "さりげなく、ええとこやわ。", "無理のない良さがあるで。", "自分を褒めてええとこやで。", "なかなか味のある頑張りやね。"],
+  nagoya: ["そこ、ちゃんと気づいとるよ。", "ちょっと誇ってええがね。", "その調子で十分だがね。", "今日の小さい勝ちだがね。", "さりげなく、ええとこだわ。", "無理のない良さがあるがね。", "自分を褒めてええとこだでね。", "なかなか味のある頑張りだがね。"],
+  okinawa: ["そこ、ちゃんと気づいてるさー。", "少し誇っていいさー。", "その調子で十分さー。", "今日の小さい勝ちさー。", "さりげなく、いいところさー。", "無理のない良さがあるさー。", "自分を褒めていいところさー。", "なかなか味のある頑張りさー。"],
+  tohoku: ["そこ、ちゃんと気づいてるべ。", "少し誇っていいべ。", "その調子で十分だべ。", "今日の小さい勝ちだべ。", "さりげなく、いいとこだべ。", "無理のねえ良さがあるべ。", "自分を褒めていいとこだべ。", "なかなか味のある頑張りだべ。"],
+  hakata: ["そこ、ちゃんと気づいとるばい。", "少し誇ってよかよ。", "その調子で十分たい。", "今日の小さか勝ちたい。", "さりげなく、よかとこたい。", "無理のなか良さがあるばい。", "自分ば褒めてよかとこたい。", "なかなか味のある頑張りばい。"],
+  hiroshima: ["そこ、ちゃんと気づいとるよ。", "少し誇ってええよ。", "その調子で十分じゃね。", "今日の小さい勝ちじゃね。", "さりげなく、ええとこじゃね。", "無理のない良さがあるよ。", "自分を褒めてええとこじゃね。", "なかなか味のある頑張りじゃね。"],
+  kyoto: ["そこ、ちゃんと気づいてますえ。", "少し誇ってよろしおす。", "その調子で十分どす。", "今日の小さな勝ちどすな。", "さりげなく、ええところどす。", "無理のない良さがありますえ。", "ご自分を褒めてええところどす。", "なかなか味のある頑張りどす。"],
+  hokkaido: ["そこ、ちゃんと気づいてるっしょ。", "少し誇っていいべさ。", "その調子で十分だべさ。", "今日の小さい勝ちだべさ。", "さりげなく、いいとこだわ。", "無理のない良さがあるっしょ。", "自分を褒めていいとこだべさ。", "なかなか味のある頑張りだべさ。"],
+  kagoshima: ["そこ、ちゃんと気づいちょっど。", "少し誇ってよかど。", "その調子で十分じゃっど。", "今日の小さか勝ちじゃっど。", "さりげなく、よかとこじゃっど。", "無理のなか良さがあっど。", "自分を褒めてよかとこじゃっど。", "なかなか味のある頑張りじゃっど。"],
+  tosa: ["そこ、ちゃんと気づいちゅうき。", "少し誇ってえいき。", "その調子で十分やき。", "今日の小さい勝ちやき。", "さりげなく、えいとこやき。", "無理のない良さがあるき。", "自分を褒めてえいとこやき。", "なかなか味のある頑張りやき。"],
+  kumamoto: ["そこ、ちゃんと気づいとるばい。", "少し誇ってよかばい。", "その調子で十分ばい。", "今日の小さか勝ちばい。", "さりげなく、よかとこばい。", "無理のなか良さがあるばい。", "自分ば褒めてよかとこばい。", "なかなか味のある頑張りばい。"]
+};
+
+Object.entries(extraDialectEnds).forEach(([dialect, ends]) => {
+  dialects[dialect].ends.push(...ends);
+});
+
 const ageSelect = document.querySelector("#age");
 const categorySelect = document.querySelector("#category");
 const dialectSelect = document.querySelector("#dialect");
+const voiceCharacterSelect = document.querySelector("#voiceCharacter");
+const voiceStyleSelect = document.querySelector("#voiceStyle");
 const praiseButton = document.querySelector("#praiseButton");
+const speakButton = document.querySelector("#speakButton");
 const resetButton = document.querySelector("#resetButton");
 const remainingCount = document.querySelector("#remainingCount");
 const praiseText = document.querySelector("#praiseText");
@@ -550,10 +811,11 @@ const timeLabel = document.querySelector("#timeLabel");
 const contextText = document.querySelector("#contextText");
 const praiseCard = document.querySelector(".praise-card");
 
-const storageKey = "hometegiru-used-v4";
+const storageKey = "hometegiru-used-v7";
 let cardMode = "initial";
 let lastEventDate = null;
 let lastPraiseItem = null;
+let lastSpokenText = "";
 
 function setupAgeOptions() {
   for (let age = 0; age <= 90; age += 10) {
@@ -590,9 +852,9 @@ function getSeason(date) {
 
 function getTimeOfDay(date) {
   const hour = date.getHours();
-  if (hour < 11) return "morning";
-  if (hour < 17) return "afternoon";
-  if (hour < 21) return "evening";
+  if (hour <= 6) return "midnight";
+  if (hour <= 12) return "morning";
+  if (hour <= 18) return "daytime";
   return "night";
 }
 
@@ -622,7 +884,10 @@ function getCategoryItems() {
 function scorePraise(item, season, timeOfDay) {
   let score = 1;
   if (item.tags.includes(season)) score += 4;
-  if (item.tags.includes(timeOfDay)) score += 3;
+  if (timeOfDay === "midnight" && item.tags.includes("night")) score += 5;
+  if (timeOfDay === "morning" && item.tags.includes("morning")) score += 5;
+  if (timeOfDay === "daytime" && (item.tags.includes("work") || item.tags.includes("afternoon"))) score += 4;
+  if (timeOfDay === "night" && (item.tags.includes("evening") || item.tags.includes("night"))) score += 5;
   if (item.tags.includes("any")) score += 1;
   return score;
 }
@@ -647,11 +912,19 @@ function choosePraise(date, usedIds) {
   return available[available.length - 1];
 }
 
-function buildPraiseText(item, dialect) {
+function buildPraiseText(item, dialect, date = new Date()) {
   const starts = dialect.starts[item.scene] || dialects.standard.starts[item.scene];
-  const start = starts[item.start % starts.length];
+  const categorySubject = categorySubjects[categorySelect.value] || categorySubjects.housework;
+  const categoryBuilder = categoryPraiseBuilders[dialectSelect.value] || categoryPraiseBuilders.standard;
+  const start = item.start % 3 === 0
+    ? categoryBuilder(categorySubject)
+    : starts[item.start % starts.length];
   const end = dialect.ends[item.end % dialect.ends.length];
-  return `${start}、${end}`;
+  const period = getTimeOfDay(date);
+  const openers = timeOpeners[dialectSelect.value] || timeOpeners.standard;
+  const openerOptions = openers[period] || timeOpeners.standard[period];
+  const opener = openerOptions[(item.id + date.getDate()) % openerOptions.length];
+  return `${opener}、${start}、${end}`;
 }
 
 function formatDate(date) {
@@ -670,6 +943,31 @@ function seasonLabel(date) {
   }[getSeason(date)];
 }
 
+function timePeriodLabel(date) {
+  const labels = timePeriodLabels[dialectSelect.value] || timePeriodLabels.standard;
+  return labels[getTimeOfDay(date)];
+}
+
+function getTimeLine(date) {
+  const builder = timeLineBuilders[dialectSelect.value] || timeLineBuilders.standard;
+  return builder(timePeriodLabel(date));
+}
+
+function updateSpeakButton() {
+  const character = voiceCharacterSelect.value;
+  const isAnimal = character === "dog" || character === "cat";
+  const speechSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const animalSupported = "AudioContext" in window || "webkitAudioContext" in window;
+  const supported = isAnimal ? animalSupported : speechSupported;
+  voiceStyleSelect.disabled = isAnimal;
+  speakButton.disabled = !supported || cardMode !== "praise" || !lastSpokenText;
+  if (!supported) {
+    speakButton.textContent = "この端末は音声に対応していません";
+  } else if (!speakButton.classList.contains("speaking")) {
+    speakButton.textContent = "声に出して言って";
+  }
+}
+
 function updateRemaining() {
   const usedIds = getUsedIds();
   const remaining = getCategoryItems().filter((item) => !usedIds.has(item.id)).length;
@@ -682,6 +980,8 @@ function showInitialMessage() {
   timeLabel.textContent = "";
   praiseText.textContent = dialect.initialText;
   contextText.textContent = `${dialect.initialContext} ${getCategoryLine()}`;
+  lastSpokenText = "";
+  updateSpeakButton();
 }
 
 function showEmptyMessage(date) {
@@ -689,6 +989,8 @@ function showEmptyMessage(date) {
   timeLabel.textContent = formatDate(date);
   praiseText.textContent = dialect.emptyText;
   contextText.textContent = `${dialect.emptyContext} ${getCategoryLine()}`;
+  lastSpokenText = "";
+  updateSpeakButton();
 }
 
 function showResetMessage(date) {
@@ -696,6 +998,8 @@ function showResetMessage(date) {
   timeLabel.textContent = formatDate(date);
   praiseText.textContent = dialect.resetText;
   contextText.textContent = `${dialect.resetContext} ${getCategoryLine()}`;
+  lastSpokenText = "";
+  updateSpeakButton();
 }
 
 function showStoredPraise() {
@@ -704,12 +1008,14 @@ function showStoredPraise() {
   const gender = getSelectedGender();
   const age = ageSelect.value;
   timeLabel.textContent = formatDate(lastEventDate);
-  praiseText.textContent = buildPraiseText(lastPraiseItem, dialect);
+  praiseText.textContent = buildPraiseText(lastPraiseItem, dialect, lastEventDate);
   contextText.textContent = dialect.context({
     gender,
     age,
     season: seasonLabel(lastEventDate)
-  }) + ` ${getCategoryLine()}`;
+  }) + ` ${getCategoryLine()} ${getTimeLine(lastEventDate)}`;
+  lastSpokenText = praiseText.textContent;
+  updateSpeakButton();
 }
 
 function showPraise() {
@@ -737,12 +1043,14 @@ function showPraise() {
   lastEventDate = now;
   lastPraiseItem = chosen;
   timeLabel.textContent = formatDate(now);
-  praiseText.textContent = buildPraiseText(chosen, dialect);
+  praiseText.textContent = buildPraiseText(chosen, dialect, now);
   contextText.textContent = dialect.context({
     gender,
     age,
     season: seasonLabel(now)
-  }) + ` ${getCategoryLine()}`;
+  }) + ` ${getCategoryLine()} ${getTimeLine(now)}`;
+  lastSpokenText = praiseText.textContent;
+  updateSpeakButton();
 
   praiseCard.classList.remove("pop");
   void praiseCard.offsetWidth;
@@ -776,11 +1084,193 @@ function handleCategoryChange() {
   showInitialMessage();
 }
 
+function getJapaneseVoices() {
+  return window.speechSynthesis
+    .getVoices()
+    .filter((voice) => voice.lang.toLowerCase().startsWith("ja"));
+}
+
+function chooseJapaneseVoice(voices, character, fallbackIndex) {
+  if (voices.length === 0) return null;
+
+  const femaleNames = /kyoko|nanami|haruka|sayaka|misaki|female|女性/i;
+  const maleNames = /otoya|hiroshi|takumi|male|男性/i;
+
+  if (character === "female" || character === "child") {
+    return voices.find((voice) => femaleNames.test(voice.name)) || voices[fallbackIndex % voices.length];
+  }
+  if (character === "male") {
+    return voices.find((voice) => maleNames.test(voice.name)) || voices[fallbackIndex % voices.length];
+  }
+  return voices[fallbackIndex % voices.length];
+}
+
+function setSpeakingState(label) {
+  speakButton.textContent = label;
+  speakButton.classList.add("speaking");
+}
+
+function clearSpeakingState() {
+  speakButton.textContent = "声に出して言って";
+  speakButton.classList.remove("speaking");
+}
+
+function createAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  return AudioContextClass ? new AudioContextClass() : null;
+}
+
+function scheduleDogBark(context, startTime, strength = 1) {
+  const duration = 0.18;
+  const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let index = 0; index < data.length; index += 1) {
+    data[index] = (Math.random() * 2 - 1) * (1 - index / data.length);
+  }
+
+  const noise = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  const growl = context.createOscillator();
+  const growlGain = context.createGain();
+
+  noise.buffer = buffer;
+  filter.type = "bandpass";
+  filter.frequency.value = 520;
+  filter.Q.value = 1.2;
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.42 * strength, startTime + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  growl.type = "sawtooth";
+  growl.frequency.setValueAtTime(170, startTime);
+  growl.frequency.exponentialRampToValueAtTime(85, startTime + duration);
+  growlGain.gain.setValueAtTime(0.0001, startTime);
+  growlGain.gain.exponentialRampToValueAtTime(0.12 * strength, startTime + 0.02);
+  growlGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  noise.connect(filter).connect(gain).connect(context.destination);
+  growl.connect(growlGain).connect(context.destination);
+  noise.start(startTime);
+  growl.start(startTime);
+  noise.stop(startTime + duration);
+  growl.stop(startTime + duration);
+}
+
+function scheduleCatMeow(context, startTime, pitch = 1) {
+  const duration = 0.62;
+  const voice = context.createOscillator();
+  const warmth = context.createOscillator();
+  const gain = context.createGain();
+  const warmthGain = context.createGain();
+
+  voice.type = "triangle";
+  voice.frequency.setValueAtTime(510 * pitch, startTime);
+  voice.frequency.exponentialRampToValueAtTime(820 * pitch, startTime + 0.2);
+  voice.frequency.exponentialRampToValueAtTime(430 * pitch, startTime + duration);
+  warmth.type = "sine";
+  warmth.frequency.setValueAtTime(255 * pitch, startTime);
+  warmth.frequency.exponentialRampToValueAtTime(390 * pitch, startTime + 0.2);
+  warmth.frequency.exponentialRampToValueAtTime(210 * pitch, startTime + duration);
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.18, startTime + 0.05);
+  gain.gain.setValueAtTime(0.15, startTime + 0.34);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  warmthGain.gain.setValueAtTime(0.0001, startTime);
+  warmthGain.gain.exponentialRampToValueAtTime(0.055, startTime + 0.05);
+  warmthGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  voice.connect(gain).connect(context.destination);
+  warmth.connect(warmthGain).connect(context.destination);
+  voice.start(startTime);
+  warmth.start(startTime);
+  voice.stop(startTime + duration);
+  warmth.stop(startTime + duration);
+}
+
+function speakAsAnimal(character) {
+  const context = createAudioContext();
+  if (!context) return;
+
+  context.resume();
+  window.speechSynthesis?.cancel();
+  if (character === "dog") {
+    setSpeakingState("ワンワンで褒めています…");
+    scheduleDogBark(context, context.currentTime + 0.03, 1);
+    scheduleDogBark(context, context.currentTime + 0.34, 0.8);
+    scheduleDogBark(context, context.currentTime + 0.78, 0.65);
+    window.setTimeout(() => {
+      clearSpeakingState();
+      context.close();
+    }, 1250);
+  } else {
+    setSpeakingState("ニャーで褒めています…");
+    scheduleCatMeow(context, context.currentTime + 0.03, 1);
+    scheduleCatMeow(context, context.currentTime + 0.78, 1.1);
+    window.setTimeout(() => {
+      clearSpeakingState();
+      context.close();
+    }, 1750);
+  }
+}
+
+function speakPraise() {
+  if (!lastSpokenText) return;
+
+  const character = voiceCharacterSelect.value;
+  if (character === "dog" || character === "cat") {
+    speakAsAnimal(character);
+    return;
+  }
+  if (!("speechSynthesis" in window)) return;
+
+  const styles = {
+    natural: { rate: 1, pitch: 1, voiceIndex: 0 },
+    bright: { rate: 1.08, pitch: 1.12, voiceIndex: 1 },
+    calm: { rate: 0.9, pitch: 0.92, voiceIndex: 2 },
+    slow: { rate: 0.74, pitch: 1, voiceIndex: 0 },
+    clear: { rate: 0.88, pitch: 1.05, voiceIndex: 1 }
+  };
+  const style = styles[voiceStyleSelect.value] || styles.natural;
+  const utterance = new SpeechSynthesisUtterance(lastSpokenText);
+  const voices = getJapaneseVoices();
+  const characterPitch = {
+    auto: 1,
+    female: 1.1,
+    male: 0.78,
+    child: 1.45
+  }[character] || 1;
+  const characterRate = character === "child" ? 1.08 : 1;
+
+  utterance.lang = "ja-JP";
+  utterance.rate = Math.min(style.rate * characterRate, 1.4);
+  utterance.pitch = Math.min(style.pitch * characterPitch, 2);
+  utterance.voice = chooseJapaneseVoice(voices, character, style.voiceIndex);
+
+  utterance.onstart = () => {
+    setSpeakingState("褒めています…");
+  };
+  utterance.onend = () => {
+    clearSpeakingState();
+  };
+  utterance.onerror = () => {
+    speakButton.textContent = "もう一度、声に出して言って";
+    speakButton.classList.remove("speaking");
+  };
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+}
+
 setupAgeOptions();
 showInitialMessage();
 updateRemaining();
+updateSpeakButton();
 
 praiseButton.addEventListener("click", showPraise);
+speakButton.addEventListener("click", speakPraise);
 resetButton.addEventListener("click", resetHistory);
 dialectSelect.addEventListener("change", handleDialectChange);
 categorySelect.addEventListener("change", handleCategoryChange);
+voiceCharacterSelect.addEventListener("change", updateSpeakButton);
