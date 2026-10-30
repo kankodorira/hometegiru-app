@@ -3,82 +3,119 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ほめてちぎるアプリ</title>
-    <link rel="stylesheet" href="./styles.css?v=20260605-2" />
+    <meta
+      name="description"
+      content="思いがけないひとことで、今日の自分を少し好きになる。声でも受け取れる褒め言葉アプリ。"
+    />
+    <meta name="theme-color" content="#647f8d" />
+    <title>ほめてちぎるアプリ2</title>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
     <main class="app-shell">
-      <section class="control-panel" aria-labelledby="app-title">
-        <div class="brand">
-          <div class="mark" aria-hidden="true">ほ</div>
+      <section class="intro-panel" aria-labelledby="app-title">
+        <header class="brand">
+          <div class="mark" aria-hidden="true"><span>ほ</span></div>
           <div>
-            <p class="kicker">ほどよく、ひとこと</p>
-            <h1 id="app-title">ほめてちぎるアプリ</h1>
+            <p class="kicker">あなたの今日に、ちゃんと気づく</p>
+            <h1 id="app-title">ほめてちぎる</h1>
           </div>
-        </div>
+        </header>
 
-        <form class="settings" aria-label="褒め言葉の設定">
-          <fieldset>
-            <legend>言語</legend>
-            <select id="dialect" name="dialect" aria-label="言語">
-              <option value="standard">日本語・標準語</option>
-              <option value="edo">日本語・江戸っこ</option>
-              <option value="kansai">日本語・関西弁</option>
-              <option value="nagoya">日本語・名古屋弁</option>
-              <option value="okinawa">日本語・沖縄弁</option>
-              <option value="tohoku">日本語・東北弁</option>
-              <option value="hakata">日本語・博多弁</option>
-              <option value="hiroshima">日本語・広島弁</option>
-              <option value="kyoto">日本語・京都弁</option>
-              <option value="hokkaido">日本語・北海道弁</option>
-              <option value="kagoshima">日本語・鹿児島弁</option>
-              <option value="tosa">日本語・土佐弁</option>
-              <option value="kumamoto">日本語・熊本弁</option>
-              <option value="english">English</option>
-            </select>
-          </fieldset>
+        <p class="welcome-copy">
+          自分では見落としていたところを、少しだけ。思いがけないひとことを、まずは声で受け取ってみてください。
+        </p>
 
-          <fieldset>
-            <legend>声の種類</legend>
-            <select id="voiceCharacter" name="voiceCharacter" aria-label="声の種類">
-              <option value="human">人</option>
-              <option value="robot">ロボット</option>
-              <option value="dog">犬</option>
-              <option value="cat">猫</option>
-            </select>
-          </fieldset>
-        </form>
-
-        <div class="action-buttons">
-          <button id="praiseButton" class="praise-button" type="button">
-            ホメる。
-          </button>
-
-          <button id="speakButton" class="speak-button" type="button" disabled>
-            シャベる。
-          </button>
-        </div>
-
-        <div class="status-row">
-          <span id="remainingCount">あと 10 回</span>
-          <button id="resetButton" class="ghost-button" type="button">履歴をリセット</button>
-        </div>
+        <button id="speakButton" class="speak-button" type="button" disabled>
+          声に出して言って
+        </button>
       </section>
 
-      <section class="praise-stage" aria-live="polite">
-        <div class="paper-stack" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+      <section class="praise-stage" aria-live="polite" aria-label="あなたへの褒め言葉">
+        <p class="stage-label" aria-hidden="true">A NOTE FOR TODAY</p>
+        <div class="paper-shadow" aria-hidden="true"></div>
         <article class="praise-card">
-          <p id="timeLabel" class="time-label">まだ押していません</p>
-          <p id="praiseText" class="praise-text">短く、まっすぐ褒めます。</p>
-          <p id="contextText" class="context-text">10回まで、同じ褒め言葉は出ません。</p>
+          <div class="card-pin" aria-hidden="true"></div>
+          <p id="timeLabel" class="time-label"></p>
+          <p id="praiseText" class="praise-text">あなたのいいところを探しています。</p>
+          <p id="contextText" class="context-text" hidden></p>
+          <p class="signature" aria-hidden="true">ちゃんと見てるよ。</p>
         </article>
+      </section>
+
+      <section class="options-panel" aria-label="次のことばと設定">
+        <details class="preference-panel">
+          <summary>
+            <span>
+              <strong>ことばと声を好みに合わせる</strong>
+              <small>必要なときだけ、あとから変えられます</small>
+            </span>
+          </summary>
+
+          <form class="preference-content" aria-label="ことばと声の設定">
+            <fieldset>
+              <legend>褒めてほしいこと</legend>
+              <select id="category" name="category" aria-label="褒めてほしいこと">
+                <option value="housework">家事</option>
+                <option value="work">仕事</option>
+                <option value="study">勉強</option>
+                <option value="commute">通勤・外出</option>
+                <option value="health">健康</option>
+                <option value="relationships">人間関係</option>
+                <option value="play">遊び</option>
+                <option value="creative">創作</option>
+                <option value="family">家族</option>
+                <option value="rest">休息</option>
+              </select>
+            </fieldset>
+
+            <fieldset>
+              <legend>ことば</legend>
+              <select id="dialect" name="dialect" aria-label="ことば">
+                <option value="standard">日本語・標準語</option>
+                <option value="edo">日本語・江戸っこ</option>
+                <option value="kansai">日本語・関西弁</option>
+                <option value="nagoya">日本語・名古屋弁</option>
+                <option value="okinawa">日本語・沖縄弁</option>
+                <option value="tohoku">日本語・東北弁</option>
+                <option value="hakata">日本語・博多弁</option>
+                <option value="hiroshima">日本語・広島弁</option>
+                <option value="kyoto">日本語・京都弁</option>
+                <option value="hokkaido">日本語・北海道弁</option>
+                <option value="kagoshima">日本語・鹿児島弁</option>
+                <option value="tosa">日本語・土佐弁</option>
+                <option value="kumamoto">日本語・熊本弁</option>
+              </select>
+            </fieldset>
+
+            <fieldset>
+              <legend>声</legend>
+              <select id="voiceCharacter" name="voiceCharacter" aria-label="声">
+                <option value="auto">おまかせ</option>
+                <option value="female">女性</option>
+                <option value="male">男性</option>
+                <option value="child">子ども風</option>
+                <option value="dog">犬</option>
+                <option value="cat">猫</option>
+              </select>
+            </fieldset>
+          </form>
+        </details>
+
+        <div class="status-row">
+          <span id="remainingCount">今日はあと 3 個のことば</span>
+        </div>
+
+        <button id="praiseButton" class="praise-button" type="button">
+          <span>別のひとことも、もらう</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
       </section>
     </main>
 
-    <script src="./script.js?v=20260605-2"></script>
+    <script src="./script.js"></script>
   </body>
 </html>
